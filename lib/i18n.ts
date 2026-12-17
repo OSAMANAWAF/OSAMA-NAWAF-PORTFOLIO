@@ -1,0 +1,116 @@
+import type { Lang } from "./types";
+
+export const WORK_RESULTS_ID = "work-results";
+export const PROJECT_PLANS_ID = "project-plans";
+export const workHref = (lang: Lang) => `/${lang}/projects#${WORK_RESULTS_ID}`;
+
+export const isLang = (v: string): v is Lang => v === "ar" || v === "en";
+
+const ar = {
+  skip: "انتقل إلى المحتوى",
+  menu: "القائمة",
+  work: "الأعمال",
+  about: "نبذة",
+  experience: "الخبرة",
+  contact: "تواصل",
+  other: "English",
+  theme: "تبديل الوضع الفاتح والداكن",
+  seeWork: "شاهد الأعمال",
+  whatsapp: "راسلني على واتساب",
+  plansOf: "مخططات",
+  architecturalPlans: "المخططات المعمارية",
+  zoom: "تكبير المخطط",
+  openProject: "افتح المشروع",
+  allWork: "كل الأعمال",
+  all: "الكل",
+  architectureScope: "المخططات والواجهات المعمارية",
+  emptyCategory: "لا توجد مشاريع في هذا التصنيف بعد.",
+  emptyWork: "ستُضاف المشاريع هنا قريباً.",
+  education: "التعليم",
+  software: "البرامج",
+  site: "الموقع والتنفيذ",
+  level: { advanced: "متقدّم", intermediate: "متوسط", beginner: "مبتدئ" },
+  contactTitle: "عندك مساحة بدها تصميم؟",
+  contactText: "احكِ لي عن المشروع والموقع والمساحة، وأرد عليك مباشرة.",
+  email: "البريد الإلكتروني",
+  phone: "الهاتف",
+  date: "تاريخ المشروع",
+  type: "النوع",
+  tools: "البرامج",
+  plans: "المخططات",
+  images: "الصور",
+  quote: "رأي العميل",
+  ask: "اسأل عن هذا المشروع",
+  askText: "مرحباً، عندي سؤال عن مشروع: ",
+  behance: "المشروع على Behance",
+  next: "المشروع التالي",
+  image: "صورة",
+  close: "إغلاق",
+  prev: "السابقة",
+  nextImg: "التالية",
+  comma: "، ",
+  restXp: "خبرات سابقة",
+  pause: "أوقف تبديل الصور",
+  play: "شغّل تبديل الصور",
+  notFound: "الصفحة غير موجودة",
+  notFoundText: "ربما تغيّر رابطها أو حُذفت.",
+};
+
+const en: typeof ar = {
+  skip: "Skip to content",
+  menu: "Menu",
+  work: "Work",
+  about: "About",
+  experience: "Experience",
+  contact: "Contact",
+  other: "العربية",
+  theme: "Switch between light and dark",
+  seeWork: "See the work",
+  whatsapp: "Message me on WhatsApp",
+  plansOf: "Plans of",
+  architecturalPlans: "Architectural plans",
+  zoom: "Enlarge plan",
+  openProject: "Open project",
+  allWork: "All work",
+  all: "All",
+  architectureScope: "Architectural plans and façades",
+  emptyCategory: "No projects in this category yet.",
+  emptyWork: "Projects will be added here soon.",
+  education: "Education",
+  software: "Software",
+  site: "On site",
+  level: { advanced: "Advanced", intermediate: "Intermediate", beginner: "Beginner" },
+  contactTitle: "Have a space that needs designing?",
+  contactText: "Tell me about the project, its location and its size, and I will reply directly.",
+  email: "Email",
+  phone: "Phone",
+  date: "Project date",
+  type: "Type",
+  tools: "Software",
+  plans: "Plans",
+  images: "Images",
+  quote: "What the client said",
+  ask: "Ask about this project",
+  askText: "Hello, I have a question about the project: ",
+  behance: "View on Behance",
+  next: "Next project",
+  image: "image",
+  close: "Close",
+  prev: "Previous",
+  nextImg: "Next",
+  comma: ", ",
+  restXp: "Earlier experience",
+  pause: "Pause slideshow",
+  play: "Play slideshow",
+  notFound: "Page not found",
+  notFoundText: "Its address may have changed, or it was removed.",
+};
+
+export const copy = { ar, en };
+
+export const month = (value: string, lang: Lang) =>
+  value ? new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : "en", { year: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${value}-01T00:00:00Z`)) : "";
+
+export const waLink = (number: string, text?: string) => `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+export const siteUrl = () => (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");

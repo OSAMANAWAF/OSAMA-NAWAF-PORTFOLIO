@@ -1,0 +1,23 @@
+/* ألوان وخط ونعومة الموقع. غيّر من هون وبتتغيّر بكل الصفحات. */
+:root {
+  --paper: #fcfdfb;        /* الخلفية */
+  --concrete: #f0f3ee;     /* الأسطح */
+  --ink: #18211c;          /* النص */
+  --muted: #5a675f;        /* النص الثانوي */
+  --line: #dde4dc;
+  --green: #9acf7d;        /* أخضر الشعار */
+  --deep: #1d5b41;         /* أخضر غامق للروابط والشعار */
+  --glass: rgb(252 253 251 / .68);
+  --r-l: 28px;             /* انحناء الصور الكبيرة */
+  --r: 20px;               /* انحناء البطاقات */
+  --font: "Alexandria Variable", "Segoe UI", Tahoma, sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #161d19;
+  --concrete: #202a25;
+  --ink: #eef3ec;
+  --muted: #a9b6ad;
+  --line: #313e37;
+  --deep: #9acf7d;
+  --glass: rgb(22 29 25 / .66);
+}
